@@ -1,0 +1,190 @@
+/* =========================================================
+   RIGET ZOO ADVENTURES (RZA) – CUSTOM STYLESHEET
+   ---------------------------------------------------------
+   Bootstrap 5 does most of the layout work. This file only
+   holds the things Bootstrap does not give us:
+     1. Brand colours (CSS custom properties / variables)
+     2. Small component tweaks (hero, cards, footer)
+     3. Accessibility modes (high contrast + larger text)
+   Keep custom CSS small – prefer Bootstrap utility classes
+   in the HTML wherever possible.
+   ========================================================= */
+
+
+/* ---------- 1. BRAND COLOURS ----------
+   Defined once here and reused everywhere with var(--name).
+   Change a colour here and the whole site updates. */
+:root {
+  --rza-green: #2e6b3f;        /* primary brand colour (safari green) */
+  --rza-green-dark: #1f4a2b;   /* hover / active states */
+  --rza-sand: #f4ead5;         /* soft background panels */
+  --rza-orange: #e07a1f;       /* call-to-action highlight */
+  --rza-text: #1d1d1d;         /* body text – high contrast on white */
+}
+
+
+/* ---------- 2. GENERAL ---------- */
+body {
+  color: var(--rza-text);
+  /* Makes the footer stay at the bottom on short pages */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1; /* main grows to fill space, pushing the footer down */
+}
+
+/* Override Bootstrap's primary button with the brand colour */
+.btn-rza {
+  background-color: var(--rza-green);
+  border-color: var(--rza-green);
+  color: #fff;
+}
+.btn-rza:hover,
+.btn-rza:focus {
+  background-color: var(--rza-green-dark);
+  border-color: var(--rza-green-dark);
+  color: #fff;
+}
+
+.btn-cta {
+  background-color: var(--rza-orange);
+  border-color: var(--rza-orange);
+  color: #000; /* black on orange passes WCAG contrast; white does not */
+  font-weight: 600;
+}
+
+/* Visible keyboard focus – important for accessibility (WCAG 2.4.7) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--rza-orange);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 3. SKIP LINK ----------
+   Hidden until a keyboard user presses Tab. Lets screen reader
+   and keyboard users jump straight past the navigation. */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #000;
+  color: #fff;
+  padding: 8px 12px;
+  z-index: 2000;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+
+/* ---------- 4. NAVBAR ---------- */
+.navbar-rza {
+  background-color: var(--rza-green);
+}
+
+
+/* ---------- 5. HERO BANNER (home page) ---------- */
+.hero {
+  /* Placeholder gradient – swap for a real image later:
+     background-image: url("../images/hero.jpg"); */
+  background: linear-gradient(135deg, var(--rza-green) 0%, var(--rza-green-dark) 100%);
+  color: #fff;
+  padding: 5rem 0;
+}
+
+/* Smaller banner used at the top of inner pages */
+.page-header {
+  background-color: var(--rza-sand);
+  padding: 2.5rem 0;
+  margin-bottom: 2rem;
+}
+
+
+/* ---------- 6. CARDS ---------- */
+.card-rza {
+  border-top: 4px solid var(--rza-green);
+  transition: transform 0.2s ease;
+}
+.card-rza:hover {
+  transform: translateY(-4px);
+}
+
+/* Grey box used where a real image will go in the final build */
+.img-placeholder {
+  background-color: #d9d9d9;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  font-style: italic;
+}
+
+
+/* ---------- 7. LOYALTY POINTS (account page) ---------- */
+.points-badge {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--rza-green);
+}
+
+
+/* ---------- 8. FOOTER ---------- */
+footer {
+  background-color: var(--rza-green-dark);
+  color: #fff;
+}
+footer a {
+  color: #fff;
+}
+
+
+/* =========================================================
+   9. ACCESSIBILITY MODES
+   These classes are added to <body> by js/main.js when the
+   user clicks the buttons in the accessibility toolbar.
+   ========================================================= */
+
+/* Larger text – scales everything that uses rem units */
+body.large-text {
+  font-size: 1.25rem;
+}
+
+/* High contrast – yellow on black is a common accessible scheme */
+body.high-contrast {
+  background-color: #000 !important;
+  color: #ffeb3b !important;
+}
+body.high-contrast .card,
+body.high-contrast .page-header,
+body.high-contrast .bg-light,
+body.high-contrast .navbar-rza,
+body.high-contrast footer,
+body.high-contrast .hero {
+  background: #000 !important;
+  color: #ffeb3b !important;
+  border-color: #ffeb3b !important;
+}
+body.high-contrast a,
+body.high-contrast .nav-link,
+body.high-contrast .navbar-brand,
+body.high-contrast .text-muted {
+  color: #ffeb3b !important;
+}
+body.high-contrast .btn {
+  background: #000 !important;
+  color: #ffeb3b !important;
+  border: 2px solid #ffeb3b !important;
+}
+body.high-contrast .form-control,
+body.high-contrast .form-select {
+  background-color: #000;
+  color: #ffeb3b;
+  border-color: #ffeb3b;
+}

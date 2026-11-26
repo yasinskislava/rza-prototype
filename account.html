@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<!-- =========================================================
+     RIGET ZOO ADVENTURES – MY ACCOUNT (account.html)
+     ---------------------------------------------------------
+     Purpose : Logged-in customer dashboard to:
+                 - view / amend / cancel zoo + hotel bookings
+                 - see loyalty points and redeem rewards
+                 - update personal details
+     Access  : Should only be reachable after login (server-side
+               session check in the final build).
+     Note    : All names, bookings and points are dummy data.
+     ========================================================= -->
+<html lang="en"> <!-- lang helps screen readers pick the right voice -->
+<head>
+  <!-- Character set and responsive viewport (needed for Bootstrap) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Riget Zoo Adventures – Manage bookings and loyalty points.">
+  <title>My Account | Riget Zoo Adventures</title>
+
+  <!-- Bootstrap 5 CSS from the CDN (loaded BEFORE our own CSS so ours can override it) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Our custom styles -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Skip link: first thing a keyboard user reaches when pressing Tab -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ================= ACCESSIBILITY TOOLBAR =================
+       Buttons are wired up in js/main.js. aria-pressed tells
+       assistive technology whether each option is on or off. -->
+  <div class="bg-light border-bottom py-1">
+    <div class="container d-flex justify-content-end gap-2">
+      <button id="toggleTextSize" class="btn btn-sm btn-outline-dark" aria-pressed="false">A+ Larger text</button>
+      <button id="toggleContrast" class="btn btn-sm btn-outline-dark" aria-pressed="false">High contrast</button>
+    </div>
+  </div>
+
+  <!-- ================= NAVIGATION BAR =================
+       navbar-expand-lg: menu collapses into a "hamburger" button
+       on screens smaller than "lg" (992px). -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-rza" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Riget Zoo Adventures</a>
+
+      <!-- Hamburger button – data-bs-* attributes are read by Bootstrap's JS -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <!-- ms-auto pushes the links to the right -->
+        <ul class="navbar-nav ms-auto">
+          <!-- aria-current="page" marks the page the user is on -->
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="tickets.html">Zoo Tickets</a></li>
+          <li class="nav-item"><a class="nav-link" href="hotel.html">Hotel</a></li>
+          <li class="nav-item"><a class="nav-link" href="education.html">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="accessibility.html">Accessibility</a></li>
+          <!-- Logged-in version of the menu: Log in/Join replaced by My account/Log out -->
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="account.html">My account</a></li>
+          <li class="nav-item"><a class="btn btn-outline-light ms-lg-2" href="index.html">Log out</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="main-content">
+    <!-- PAGE HEADER with a personalised greeting -->
+    <section class="page-header">
+      <div class="container">
+        <h1>Hello, Alex</h1>
+        <p class="lead mb-0">Manage your bookings and RZA Rewards.</p>
+      </div>
+    </section>
+
+    <div class="container mb-5">
+      <div class="row g-4">
+
+        <!-- LEFT: loyalty points summary -->
+        <div class="col-lg-4">
+          <div class="card card-rza shadow-sm text-center">
+            <div class="card-body">
+              <h2 class="h5">RZA Rewards</h2>
+              <p class="points-badge mb-0">450</p>
+              <p class="text-muted">points</p>
+
+              <!-- Bootstrap progress bar showing progress to next reward.
+                   aria-valuenow etc. let screen readers read the value. -->
+              <p class="small mb-1">50 points to a free child ticket</p>
+              <div class="progress mb-3" role="progressbar" aria-label="Progress to next reward"
+                   aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bg-success" style="width: 90%"></div>
+              </div>
+
+              <a href="#rewards" class="btn btn-rza btn-sm">View rewards</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: bookings table -->
+        <div class="col-lg-8">
+          <h2 class="h4">My bookings</h2>
+          <div class="table-responsive">
+            <!-- <caption> describes the table for screen readers -->
+            <table class="table table-striped align-middle">
+              <caption class="visually-hidden">Your upcoming zoo and hotel bookings</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Ref</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Date(s)</th>
+                  <th scope="col">Details</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ZT-10421</td>
+                  <td><span class="badge bg-success">Zoo</span></td>
+                  <td>14 Dec 2026</td>
+                  <td>2 adults, 1 child</td>
+                  <td>
+                    <!-- btn-group keeps the action buttons together -->
+                    <div class="btn-group btn-group-sm">
+                      <a href="tickets.html" class="btn btn-outline-dark">Amend</a>
+                      <button type="button" class="btn btn-outline-danger">Cancel</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>HT-20877</td>
+                  <td><span class="badge bg-primary">Hotel</span></td>
+                  <td>13–14 Dec 2026</td>
+                  <td>Family Room, 1 night</td>
+                  <td>
+                    <div class="btn-group btn-group-sm">
+                      <a href="hotel.html" class="btn btn-outline-dark">Amend</a>
+                      <button type="button" class="btn btn-outline-danger">Cancel</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- REWARDS: cards for things points can be swapped for -->
+      <section id="rewards" class="mt-5" aria-labelledby="rewards-heading">
+        <h2 id="rewards-heading" class="h4">Redeem your points</h2>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h6">10% off zoo tickets</h3>
+                <p class="small text-muted">200 points</p>
+                <button type="button" class="btn btn-rza btn-sm">Redeem</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h6">Free child ticket</h3>
+                <p class="small text-muted">500 points</p>
+                <!-- Disabled because the user doesn't have enough points yet -->
+                <button type="button" class="btn btn-secondary btn-sm" disabled>Need 50 more</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h6">Hotel room upgrade</h3>
+                <p class="small text-muted">1000 points</p>
+                <button type="button" class="btn btn-secondary btn-sm" disabled>Need 550 more</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACCOUNT DETAILS: uses a Bootstrap accordion so it stays tidy -->
+      <section class="mt-5" aria-labelledby="details-heading">
+        <h2 id="details-heading" class="h4">Account settings</h2>
+        <div class="accordion" id="settingsAccordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#personalDetails" aria-expanded="false" aria-controls="personalDetails">
+                Personal details
+              </button>
+            </h3>
+            <div id="personalDetails" class="accordion-collapse collapse" data-bs-parent="#settingsAccordion">
+              <div class="accordion-body">
+                <!-- Pre-filled with the user's current details -->
+                <form class="needs-validation" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="accEmail" class="form-label">Email</label>
+                      <input type="email" class="form-control" id="accEmail" value="alex@example.com" required>
+                      <div class="invalid-feedback">Enter a valid email.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="accPhone" class="form-label">Phone</label>
+                      <input type="tel" class="form-control" id="accPhone" value="07700 900123">
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-rza">Save changes</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="py-4 mt-auto">
+    <div class="container d-md-flex justify-content-between">
+      <p class="mb-2 mb-md-0">&copy; 2026 Riget Zoo Adventures (prototype)</p>
+      <ul class="list-inline mb-0">
+        <li class="list-inline-item"><a href="accessibility.html">Accessibility</a></li>
+        <li class="list-inline-item"><a href="#">Privacy policy</a></li>
+        <li class="list-inline-item"><a href="#">Contact us</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS bundle (includes Popper) – needed for the navbar toggle.
+       Loaded at the end of <body> so the page content appears first. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Our script (accessibility toolbar + form validation) -->
+  <script src="js/main.js"></script>
+</body>
+</html>

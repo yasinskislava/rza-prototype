@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- =========================================================
+     RIGET ZOO ADVENTURES – ZOO TICKETS (tickets.html)
+     ---------------------------------------------------------
+     Purpose : Lets a customer choose a visit date and the number
+               of each ticket type, then see a running total.
+     Links to: account.html (booking appears under "My bookings")
+     Data    : visitDate, adultQty, childQty, concessionQty,
+               familyQty, total (calculated), loyalty points
+     Note    : Prices are placeholders. Totals and availability
+               would be calculated server-side in the final build.
+     ========================================================= -->
+<html lang="en"> <!-- lang helps screen readers pick the right voice -->
+<head>
+  <!-- Character set and responsive viewport (needed for Bootstrap) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Riget Zoo Adventures – Book zoo tickets.">
+  <title>Zoo Tickets | Riget Zoo Adventures</title>
+
+  <!-- Bootstrap 5 CSS from the CDN (loaded BEFORE our own CSS so ours can override it) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Our custom styles -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Skip link: first thing a keyboard user reaches when pressing Tab -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ================= ACCESSIBILITY TOOLBAR =================
+       Buttons are wired up in js/main.js. aria-pressed tells
+       assistive technology whether each option is on or off. -->
+  <div class="bg-light border-bottom py-1">
+    <div class="container d-flex justify-content-end gap-2">
+      <button id="toggleTextSize" class="btn btn-sm btn-outline-dark" aria-pressed="false">A+ Larger text</button>
+      <button id="toggleContrast" class="btn btn-sm btn-outline-dark" aria-pressed="false">High contrast</button>
+    </div>
+  </div>
+
+  <!-- ================= NAVIGATION BAR =================
+       navbar-expand-lg: menu collapses into a "hamburger" button
+       on screens smaller than "lg" (992px). -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-rza" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Riget Zoo Adventures</a>
+
+      <!-- Hamburger button – data-bs-* attributes are read by Bootstrap's JS -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <!-- ms-auto pushes the links to the right -->
+        <ul class="navbar-nav ms-auto">
+          <!-- aria-current="page" marks the page the user is on -->
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="tickets.html">Zoo Tickets</a></li>
+          <li class="nav-item"><a class="nav-link" href="hotel.html">Hotel</a></li>
+          <li class="nav-item"><a class="nav-link" href="education.html">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="accessibility.html">Accessibility</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Log in</a></li>
+          <li class="nav-item"><a class="btn btn-cta ms-lg-2" href="register.html">Join</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="main-content">
+    <!-- PAGE HEADER: short banner with the page title -->
+    <section class="page-header">
+      <div class="container">
+        <h1>Book zoo tickets</h1>
+        <p class="lead mb-0">Choose your date and tickets. Members earn 10 points per ticket.</p>
+      </div>
+    </section>
+
+    <div class="container mb-5">
+      <div class="row g-4">
+
+        <!-- LEFT COLUMN: booking form (8 of 12 columns on large screens) -->
+        <div class="col-lg-8">
+          <!-- needs-validation + novalidate = use Bootstrap's styled validation
+               instead of the browser's default pop-ups (see js/main.js) -->
+          <form class="needs-validation" novalidate>
+
+            <!-- STEP 1: date. Every input has a <label> linked by for/id -->
+            <fieldset class="mb-4">
+              <legend class="h5">1. Choose your visit date</legend>
+              <label for="visitDate" class="form-label">Visit date</label>
+              <input type="date" class="form-control" id="visitDate" required>
+              <!-- Shown by Bootstrap when the field is invalid -->
+              <div class="invalid-feedback">Please choose a date.</div>
+            </fieldset>
+
+            <!-- STEP 2: ticket quantities in a simple table -->
+            <fieldset class="mb-4">
+              <legend class="h5">2. Choose your tickets</legend>
+              <!-- table-responsive adds horizontal scrolling on small screens -->
+              <div class="table-responsive">
+                <table class="table align-middle">
+                  <thead>
+                    <tr>
+                      <th scope="col">Ticket type</th>
+                      <th scope="col">Price</th>
+                      <th scope="col">Quantity</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Adult (16+)</td>
+                      <td>£25.00</td>
+                      <!-- min/max stop silly values; aria-label names the input for screen readers -->
+                      <td><input type="number" class="form-control" id="adultQty" min="0" max="20" value="0" aria-label="Number of adult tickets"></td>
+                    </tr>
+                    <tr>
+                      <td>Child (3–15)</td>
+                      <td>£15.00</td>
+                      <td><input type="number" class="form-control" id="childQty" min="0" max="20" value="0" aria-label="Number of child tickets"></td>
+                    </tr>
+                    <tr>
+                      <td>Concession (student / 65+)</td>
+                      <td>£18.00</td>
+                      <td><input type="number" class="form-control" id="concessionQty" min="0" max="20" value="0" aria-label="Number of concession tickets"></td>
+                    </tr>
+                    <tr>
+                      <td>Family (2 adults + 2 children)</td>
+                      <td>£70.00</td>
+                      <td><input type="number" class="form-control" id="familyQty" min="0" max="5" value="0" aria-label="Number of family tickets"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="small text-muted">Under 3s go free. Carers of disabled visitors go free – select below.</p>
+
+              <!-- Bootstrap checkbox pattern: form-check + form-check-input + form-check-label -->
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="carerTicket">
+                <label class="form-check-label" for="carerTicket">I need a free carer ticket</label>
+              </div>
+            </fieldset>
+
+            <!-- STEP 3: submit. Totals would be checked again server-side -->
+            <button type="submit" class="btn btn-cta btn-lg">Continue to payment</button>
+          </form>
+        </div>
+
+        <!-- RIGHT COLUMN: order summary. Static placeholder values for now -->
+        <aside class="col-lg-4" aria-labelledby="summary-heading">
+          <div class="card card-rza shadow-sm">
+            <div class="card-body">
+              <h2 id="summary-heading" class="h5">Your order</h2>
+              <ul class="list-group list-group-flush mb-3">
+                <li class="list-group-item d-flex justify-content-between"><span>Tickets</span><span>0</span></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Total</span><strong>£0.00</strong></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Points to earn</span><span>0</span></li>
+              </ul>
+              <!-- Prompt for guests to log in so they earn loyalty points -->
+              <p class="small mb-0"><a href="login.html">Log in</a> to earn RZA Rewards points.</p>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="py-4 mt-auto">
+    <div class="container d-md-flex justify-content-between">
+      <p class="mb-2 mb-md-0">&copy; 2026 Riget Zoo Adventures (prototype)</p>
+      <ul class="list-inline mb-0">
+        <li class="list-inline-item"><a href="accessibility.html">Accessibility</a></li>
+        <li class="list-inline-item"><a href="#">Privacy policy</a></li>
+        <li class="list-inline-item"><a href="#">Contact us</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS bundle (includes Popper) – needed for the navbar toggle.
+       Loaded at the end of <body> so the page content appears first. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Our script (accessibility toolbar + form validation) -->
+  <script src="js/main.js"></script>
+</body>
+</html>
