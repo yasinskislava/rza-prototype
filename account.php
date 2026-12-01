@@ -1,82 +1,15 @@
-<!DOCTYPE html>
-<!-- =========================================================
-     RIGET ZOO ADVENTURES – MY ACCOUNT (account.html)
-     ---------------------------------------------------------
-     Purpose : Logged-in customer dashboard to:
-                 - view / amend / cancel zoo + hotel bookings
-                 - see loyalty points and redeem rewards
-                 - update personal details
-     Access  : Should only be reachable after login (server-side
-               session check in the final build).
-     Note    : All names, bookings and points are dummy data.
-     ========================================================= -->
-<html lang="en"> <!-- lang helps screen readers pick the right voice -->
-<head>
-  <!-- Character set and responsive viewport (needed for Bootstrap) -->
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Riget Zoo Adventures – Manage bookings and loyalty points.">
-  <title>My Account | Riget Zoo Adventures</title>
-
-  <!-- Bootstrap 5 CSS from the CDN (loaded BEFORE our own CSS so ours can override it) -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Our custom styles -->
-  <link href="css/style.css" rel="stylesheet">
-</head>
-<body>
-
-  <!-- Skip link: first thing a keyboard user reaches when pressing Tab -->
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <!-- ================= ACCESSIBILITY TOOLBAR =================
-       Buttons are wired up in js/main.js. aria-pressed tells
-       assistive technology whether each option is on or off. -->
-  <div class="bg-light border-bottom py-1">
-    <div class="container d-flex justify-content-end gap-2">
-      <button id="toggleTextSize" class="btn btn-sm btn-outline-dark" aria-pressed="false">A+ Larger text</button>
-      <button id="toggleContrast" class="btn btn-sm btn-outline-dark" aria-pressed="false">High contrast</button>
-    </div>
-  </div>
-
-  <!-- ================= NAVIGATION BAR =================
-       navbar-expand-lg: menu collapses into a "hamburger" button
-       on screens smaller than "lg" (992px). -->
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-rza" aria-label="Main navigation">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html">Riget Zoo Adventures</a>
-
-      <!-- Hamburger button – data-bs-* attributes are read by Bootstrap's JS -->
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="mainNav">
-        <!-- ms-auto pushes the links to the right -->
-        <ul class="navbar-nav ms-auto">
-          <!-- aria-current="page" marks the page the user is on -->
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="tickets.html">Zoo Tickets</a></li>
-          <li class="nav-item"><a class="nav-link" href="hotel.html">Hotel</a></li>
-          <li class="nav-item"><a class="nav-link" href="education.html">Education</a></li>
-          <li class="nav-item"><a class="nav-link" href="accessibility.html">Accessibility</a></li>
-          <!-- Logged-in version of the menu: Log in/Join replaced by My account/Log out -->
-          <li class="nav-item"><a class="nav-link active" aria-current="page" href="account.html">My account</a></li>
-          <li class="nav-item"><a class="btn btn-outline-light ms-lg-2" href="index.html">Log out</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
+<?php
+$pageTitle   = 'My account';
+$currentPage = 'account.php';
+require_once 'header.php';
+?>
   <!-- ================= MAIN CONTENT ================= -->
   <main id="main-content">
-    <!-- PAGE HEADER with a personalised greeting -->
-    <section class="page-header">
-      <div class="container">
-        <h1>Hello, Alex</h1>
-        <p class="lead mb-0">Manage your bookings and RZA Rewards.</p>
-      </div>
-    </section>
+    <!-- PAGE TITLE with a personalised greeting -->
+    <div class="container mt-5 mb-4 text-center">
+      <h1 class="section-title">Hello, Alex</h1>
+      <p class="lead mb-0">Manage your bookings and RZA Rewards.</p>
+    </div>
 
     <div class="container mb-5">
       <div class="row g-4">
@@ -127,7 +60,7 @@
                   <td>
                     <!-- btn-group keeps the action buttons together -->
                     <div class="btn-group btn-group-sm">
-                      <a href="tickets.html" class="btn btn-outline-dark">Amend</a>
+                      <a href="booking-form.php?type=zoo" class="btn btn-outline-dark">Amend</a>
                       <button type="button" class="btn btn-outline-danger">Cancel</button>
                     </div>
                   </td>
@@ -139,7 +72,7 @@
                   <td>Family Room, 1 night</td>
                   <td>
                     <div class="btn-group btn-group-sm">
-                      <a href="hotel.html" class="btn btn-outline-dark">Amend</a>
+                      <a href="booking-form.php?type=hotel&amp;room=family" class="btn btn-outline-dark">Amend</a>
                       <button type="button" class="btn btn-outline-danger">Cancel</button>
                     </div>
                   </td>
@@ -226,22 +159,4 @@
 
   </main>
 
-  <!-- ================= FOOTER ================= -->
-  <footer class="py-4 mt-auto">
-    <div class="container d-md-flex justify-content-between">
-      <p class="mb-2 mb-md-0">&copy; 2026 Riget Zoo Adventures (prototype)</p>
-      <ul class="list-inline mb-0">
-        <li class="list-inline-item"><a href="accessibility.html">Accessibility</a></li>
-        <li class="list-inline-item"><a href="#">Privacy policy</a></li>
-        <li class="list-inline-item"><a href="#">Contact us</a></li>
-      </ul>
-    </div>
-  </footer>
-
-  <!-- Bootstrap JS bundle (includes Popper) – needed for the navbar toggle.
-       Loaded at the end of <body> so the page content appears first. -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Our script (accessibility toolbar + form validation) -->
-  <script src="js/main.js"></script>
-</body>
-</html>
+<?php require_once 'footer.php'; ?>

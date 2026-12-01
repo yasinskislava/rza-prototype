@@ -1,74 +1,120 @@
 /* =========================================================
    RIGET ZOO ADVENTURES (RZA) – CUSTOM STYLESHEET
    ---------------------------------------------------------
-   Bootstrap 5 does most of the layout work. This file only
-   holds the things Bootstrap does not give us:
-     1. Brand colours (CSS custom properties / variables)
-     2. Small component tweaks (hero, cards, footer)
+   Bootstrap 5 does the layout (grid, spacing, flex, forms).
+   This file adds the look from the design mock-ups:
+     1. Brand colours + fonts
+     2. Reusable components (buttons, cards, panels, fields)
      3. Accessibility modes (high contrast + larger text)
-   Keep custom CSS small – prefer Bootstrap utility classes
-   in the HTML wherever possible.
    ========================================================= */
 
 
-/* ---------- 1. BRAND COLOURS ----------
-   Defined once here and reused everywhere with var(--name).
-   Change a colour here and the whole site updates. */
+/* ---------- 1. BRAND ---------- */
 :root {
-  --rza-green: #2e6b3f;        /* primary brand colour (safari green) */
-  --rza-green-dark: #1f4a2b;   /* hover / active states */
-  --rza-sand: #f4ead5;         /* soft background panels */
-  --rza-orange: #e07a1f;       /* call-to-action highlight */
-  --rza-text: #1d1d1d;         /* body text – high contrast on white */
+  --rza-mint: #c7f7cc;        /* page background */
+  --rza-mint-soft: #eefaf0;   /* form fields, info boxes */
+  --rza-green: #6fd59a;       /* field borders, ticks */
+  --rza-navy: #22587a;        /* navbar, footer, panels, borders */
+  --rza-ink: #173c52;         /* headings */
+  --rza-teal: #3aa8ab;        /* buttons */
+  --rza-teal-dark: #2b8b8e;   /* button hover */
+  --rza-grey: #4d6874;        /* body copy */
+
+  --font-body: "Figtree", system-ui, sans-serif;
+  --font-head: "Fredoka", "Figtree", sans-serif;
+  --font-brand: "Indie Flower", cursive;
+
+  /* Point Bootstrap's own variables at the brand */
+  --bs-body-bg: var(--rza-mint);
+  --bs-body-color: var(--rza-grey);
+  --bs-body-font-family: var(--font-body);
+  --bs-link-color-rgb: 34, 88, 122;
+  --bs-link-hover-color-rgb: 23, 60, 82;
 }
 
 
 /* ---------- 2. GENERAL ---------- */
 body {
-  color: var(--rza-text);
-  /* Makes the footer stay at the bottom on short pages */
-  min-height: 100vh;
+  min-height: 100vh;         
   display: flex;
   flex-direction: column;
 }
+main { flex: 1; }
 
-main {
-  flex: 1; /* main grows to fill space, pushing the footer down */
-}
-
-/* Override Bootstrap's primary button with the brand colour */
-.btn-rza {
-  background-color: var(--rza-green);
-  border-color: var(--rza-green);
-  color: #fff;
-}
-.btn-rza:hover,
-.btn-rza:focus {
-  background-color: var(--rza-green-dark);
-  border-color: var(--rza-green-dark);
-  color: #fff;
-}
-
-.btn-cta {
-  background-color: var(--rza-orange);
-  border-color: var(--rza-orange);
-  color: #000; /* black on orange passes WCAG contrast; white does not */
+h1, h2, h3, h4, h5, h6, .font-head {
+  font-family: var(--font-head);
   font-weight: 600;
+  color: var(--rza-ink);
+}
+.text-ink { color: var(--rza-ink) !important; }
+.text-navy { color: var(--rza-navy) !important; }
+.font-brand { font-family: var(--font-brand); font-weight: 400; }
+
+.page-intro {
+  max-width: 50rem;
+  margin: 0 auto 4rem;
+  text-align: center;
+}
+.page-intro h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1.25rem; }
+.page-intro p { font-size: 1.4rem; margin: 0; }
+
+.eyebrow {
+  display: block;
+  font-size: .95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--rza-navy);
+  margin-bottom: .75rem;
 }
 
-/* Visible keyboard focus – important for accessibility (WCAG 2.4.7) */
+
+/* ---------- 3. BUTTONS ---------- */
+.btn-teal,
+.btn-rza,
+.btn-cta {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--rza-teal);
+  --bs-btn-border-color: var(--rza-teal);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--rza-teal-dark);
+  --bs-btn-hover-border-color: var(--rza-teal-dark);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--rza-teal-dark);
+  --bs-btn-active-border-color: var(--rza-teal-dark);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.2rem;
+  border-radius: 50rem;
+  padding: .6rem 2rem;
+}
+
+.btn-outline-white {
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: #fff;
+  --bs-btn-hover-color: var(--rza-ink);
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-border-color: #fff;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.2rem;
+  border-width: 2px;
+  border-radius: 50rem;
+  padding: .55rem 1.25rem;
+}
+.btn-wide { width: 100%; max-width: 25rem; }
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--rza-orange);
+select:focus-visible,
+textarea:focus-visible,
+.btn-check:focus-visible + label {
+  outline: 3px solid #e07a1f;
   outline-offset: 2px;
 }
 
 
-/* ---------- 3. SKIP LINK ----------
-   Hidden until a keyboard user presses Tab. Lets screen reader
-   and keyboard users jump straight past the navigation. */
+/* ---------- 4. SKIP LINK ---------- */
 .skip-link {
   position: absolute;
   top: -40px;
@@ -78,103 +124,280 @@ select:focus-visible {
   padding: 8px 12px;
   z-index: 2000;
 }
-.skip-link:focus {
-  top: 0;
+.skip-link:focus { top: 0; }
+
+
+/* ---------- 5. NAVBAR – rounded navy pill ---------- */
+.site-header { padding: 3rem 0 0; }
+.site-header.header-overlay {       
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 10;
 }
-
-
-/* ---------- 4. NAVBAR ---------- */
 .navbar-rza {
-  background-color: var(--rza-green);
+  background-color: var(--rza-navy);
+  border-radius: 2rem;                 
+  padding: .9rem 2rem;
 }
-
-
-/* ---------- 5. HERO BANNER (home page) ---------- */
-.hero {
-  /* Placeholder gradient – swap for a real image later:
-     background-image: url("../images/hero.jpg"); */
-  background: linear-gradient(135deg, var(--rza-green) 0%, var(--rza-green-dark) 100%);
+@media (min-width: 992px) {
+  .navbar-rza { border-radius: 50rem; }
+}
+.navbar-rza .navbar-brand {
+  font-family: var(--font-brand);
+  font-size: 1.5rem;
   color: #fff;
-  padding: 5rem 0;
+  line-height: 1;
 }
-
-/* Smaller banner used at the top of inner pages */
-.page-header {
-  background-color: var(--rza-sand);
-  padding: 2.5rem 0;
-  margin-bottom: 2rem;
+.navbar-rza .nav-link {
+  color: #fff;
+  font-size: 1.1rem;
+  padding-inline: .75rem !important;
 }
-
-
-/* ---------- 6. CARDS ---------- */
-.card-rza {
-  border-top: 4px solid var(--rza-green);
-  transition: transform 0.2s ease;
+.navbar-rza .nav-link:hover,
+.navbar-rza .nav-link.active {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.card-rza:hover {
-  transform: translateY(-4px);
-}
+.navbar-rza .btn-teal { font-size: 1.1rem; padding: .3rem 1.25rem; }
 
-/* Grey box used where a real image will go in the final build */
-.img-placeholder {
-  background-color: #d9d9d9;
-  height: 180px;
+
+/* ---------- 6. HOME HERO ---------- */
+.hero {
+  position: relative;
+  min-height: clamp(520px, 55vw, 800px);
   display: flex;
   align-items: center;
-  justify-content: center;
-  color: #555;
-  font-style: italic;
+  padding: 9rem 0 4rem;
+  background: linear-gradient(160deg, #1f3d22 0%, #3f6b2f 55%, #7f9d4f 100%) center / cover;
+}
+.hero::before {                        
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .15);
+}
+.hero > .container { position: relative; }
+.hero h1 {
+  color: #fff;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .45);
+}
+
+.section-heading {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: #111;
+  text-align: center;
 }
 
 
-/* ---------- 7. LOYALTY POINTS (account page) ---------- */
-.points-badge {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: var(--rza-green);
+/* ---------- 7. IMAGES ---------- */
+.img-cover { width: 100%; height: 100%; object-fit: cover; }
+.img-round { border-radius: 1.25rem; overflow: hidden; }
+
+
+/* ---------- 8. CARDS & PANELS ---------- */
+.card-rza {
+  background: #fff;
+  border: 2px solid var(--rza-navy);
+  border-radius: 1.75rem;
+  overflow: hidden;
+}
+
+.panel-white {
+  background: #fff;
+  border: 2px solid var(--rza-navy);
+  border-radius: 2.5rem;
+}
+
+.panel-navy {
+  background: var(--rza-navy);
+  color: #fff;
+  border-radius: 2.5rem;
+}
+.panel-navy h2, .panel-navy h3 { color: #fff; }
+.panel-navy .eyebrow { color: #7fe3a0; }
+
+.explore-label { font-size: 2.2rem; color: #111; }
+.explore-text {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  color: #111;
+}
+
+.animal-habitat { font-size: 1rem; font-weight: 600; color: var(--rza-navy); }
+
+.card-price {
+  background-color: var(--rza-navy);
+  color: #fff;
+  border-radius: 1.75rem;
+  padding: 2rem;
+}
+.card-price h2 { color: #fff; font-size: 1.75rem; }
+.card-price .price {
+  font-family: var(--font-head);
+  font-size: 4.5rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.card-price ul { padding: 0; list-style: none; }
+.card-price li {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font-size: 1.2rem;
+  margin-bottom: .6rem;
+}
+.card-price li i { color: var(--rza-green); }
+@media (min-width: 768px) {
+  .price-row { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+  .card-price.featured {
+    margin-top: -1.25rem;
+    height: calc(100% + 2.5rem) !important;
+  }
+}
+
+.choice-card {
+  display: block;
+  height: 100%;
+  background: #fff;
+  border: 2px solid var(--rza-navy);
+  border-radius: 1.75rem;
+  overflow: hidden;
+  cursor: pointer;
+}
+.btn-check:checked + .choice-card { border-color: var(--rza-teal); border-width: 3px; }
+.choice-title { font-family: var(--font-head); font-weight: 600; font-size: 2.2rem; line-height: 1.2; color: var(--rza-ink); }
+.choice-text { font-size: 1.25rem; }
+.choice-note { font-family: var(--font-head); font-weight: 600; font-size: 1.2rem; color: var(--rza-navy); }
+
+.choice-dot {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--rza-navy);
+  border-radius: 50%;
+}
+.btn-check:checked + .choice-card .choice-dot {
+  border-color: var(--rza-teal);
+  background: var(--rza-teal);
+  box-shadow: inset 0 0 0 5px #fff;
 }
 
 
-/* ---------- 8. FOOTER ---------- */
+/* ---------- 9. FORMS –---------- */
+.form-rza { max-width: 48rem; margin: 0 auto; }
+.form-rza .form-label {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: var(--rza-navy);
+  margin-bottom: .6rem;
+}
+.form-rza .form-control,
+.form-rza .form-select {
+  background-color: var(--rza-mint-soft);
+  border: 2px solid var(--rza-green);
+  border-radius: 50rem;
+  padding: 1.1rem 4rem 1.1rem 2rem;
+  font-size: 1.3rem;
+  color: var(--rza-ink);
+}
+.form-rza .form-select { background-position: right 2rem center; }
+.form-rza .form-control { background-image: none !important; }
+.form-rza .form-control::placeholder { color: var(--rza-grey); }
+.form-rza .form-control:focus,
+.form-rza .form-select:focus {
+  border-color: var(--rza-teal);
+  box-shadow: 0 0 0 .25rem rgba(58, 168, 171, .25);
+}
+.form-rza .form-text { font-size: 1rem; color: var(--rza-grey); }
+
+.field-icon { position: relative; }
+.field-icon > i,
+.field-icon > .pw-toggle {
+  position: absolute;
+  top: 0;
+  right: 2rem;
+  height: calc(1.5em * 1.3 + 2.2rem + 4px);  
+  display: flex;
+  align-items: center;
+  color: var(--rza-navy);
+  font-size: 1.3rem;
+}
+.field-icon > i { pointer-events: none; }
+.pw-toggle { background: none; border: 0; padding: 0; }
+
+.info-box {
+  background: var(--rza-mint-soft);
+  border-radius: 1.5rem;
+  padding: 2.25rem;
+  text-align: center;
+}
+.info-box h2 { color: var(--rza-navy); font-size: 1.75rem; }
+.info-box p { font-size: 1.2rem; margin: 0; }
+
+
+/* ---------- 10. ACCOUNT / ACCESSIBILITY PAGES ---------- */
+.section-title { text-align: center; }
+.points-badge { font-family: var(--font-head); font-size: 2.5rem; color: var(--rza-navy); }
+
+
+/* ---------- 11. FOOTER ---------- */
 footer {
-  background-color: var(--rza-green-dark);
+  background-color: var(--rza-navy);
   color: #fff;
+  font-size: 1.15rem;
 }
-footer a {
-  color: #fff;
-}
+footer a { color: #fff; text-decoration: none; }
+footer a:hover { color: #fff; text-decoration: underline; }
+footer .footer-brand { font-family: var(--font-brand); font-size: 1.8rem; line-height: 1.2; }
+footer h2 { color: #fff; font-size: 1.8rem; }
+footer .label { font-family: var(--font-head); font-weight: 600; }
+footer .social a { font-size: 2.6rem; line-height: 1; }
 
 
 /* =========================================================
-   9. ACCESSIBILITY MODES
-   These classes are added to <body> by js/main.js when the
-   user clicks the buttons in the accessibility toolbar.
+   12. ACCESSIBILITY MODES
    ========================================================= */
+body.large-text { font-size: 1.25rem; }
 
-/* Larger text – scales everything that uses rem units */
-body.large-text {
-  font-size: 1.25rem;
-}
-
-/* High contrast – yellow on black is a common accessible scheme */
 body.high-contrast {
   background-color: #000 !important;
   color: #ffeb3b !important;
 }
-body.high-contrast .card,
-body.high-contrast .page-header,
-body.high-contrast .bg-light,
+body.high-contrast .card-rza,
+body.high-contrast .card-price,
+body.high-contrast .panel-white,
+body.high-contrast .panel-navy,
+body.high-contrast .choice-card,
+body.high-contrast .info-box,
 body.high-contrast .navbar-rza,
-body.high-contrast footer,
-body.high-contrast .hero {
+body.high-contrast footer {
   background: #000 !important;
   color: #ffeb3b !important;
-  border-color: #ffeb3b !important;
+  border: 2px solid #ffeb3b !important;
 }
+body.high-contrast .hero::before { background: rgba(0, 0, 0, .8); }
+body.high-contrast h1, body.high-contrast h2, body.high-contrast h3,
+body.high-contrast h4, body.high-contrast h5, body.high-contrast h6,
 body.high-contrast a,
 body.high-contrast .nav-link,
 body.high-contrast .navbar-brand,
-body.high-contrast .text-muted {
+body.high-contrast .eyebrow,
+body.high-contrast .explore-text,
+body.high-contrast .animal-habitat,
+body.high-contrast .choice-note,
+body.high-contrast .text-navy,
+body.high-contrast .text-ink,
+body.high-contrast .text-muted,
+body.high-contrast .form-label,
+body.high-contrast .form-text,
+body.high-contrast .field-icon > i,
+body.high-contrast .pw-toggle {
   color: #ffeb3b !important;
 }
 body.high-contrast .btn {

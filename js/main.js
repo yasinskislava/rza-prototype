@@ -5,8 +5,6 @@
      1. Accessibility toolbar (text size + high contrast),
         remembered between pages with localStorage.
      2. Turns on Bootstrap's built-in form validation styles.
-   No real data is saved – a back end (e.g. PHP/Python + a
-   database) would replace the "alert" placeholders later.
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -17,7 +15,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const textBtn = document.getElementById("toggleTextSize");
   const contrastBtn = document.getElementById("toggleContrast");
 
-  // Re-apply the user's saved choices when a new page loads
   if (localStorage.getItem("rza-large-text") === "on") {
     body.classList.add("large-text");
   }
@@ -25,10 +22,8 @@ document.addEventListener("DOMContentLoaded", function () {
     body.classList.add("high-contrast");
   }
 
-  // Helper: toggle a class on <body>, save the choice,
-  // and update aria-pressed so screen readers announce the state
   function toggleSetting(button, className, storageKey) {
-    if (!button) return; // page may not have the toolbar
+    if (!button) return; 
     button.setAttribute("aria-pressed", body.classList.contains(className));
 
     button.addEventListener("click", function () {
@@ -42,19 +37,14 @@ document.addEventListener("DOMContentLoaded", function () {
   toggleSetting(contrastBtn, "high-contrast", "rza-high-contrast");
 
 
-  /* ---------- 2. FORM VALIDATION ----------
-     Any <form class="needs-validation" novalidate> gets
-     Bootstrap's red/green feedback when submitted. */
-
+  /* ---------- 2. FORM VALIDATION ---------- */
   const forms = document.querySelectorAll(".needs-validation");
 
   forms.forEach(function (form) {
     form.addEventListener("submit", function (event) {
-      // Always stop the real submit – this is a prototype
       event.preventDefault();
 
       if (form.checkValidity()) {
-        // PLACEHOLDER: in the final build, send data to the server here
         alert("Prototype: form is valid. In the real system this would be saved.");
       }
 
@@ -62,4 +52,36 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  /* ---------- 3. PASSWORD MATCH (register page) ---------- */
+  const password = document.getElementById("regPassword");
+  const confirm = document.getElementById("confirmPassword");
+  if (password && confirm) {
+    function checkMatch() {
+      // setCustomValidity("") = valid; any text = invalid
+      confirm.setCustomValidity(confirm.value === password.value ? "" : "Passwords must match");
+    }
+    password.addEventListener("input", checkMatch);
+    confirm.addEventListener("input", checkMatch);
+  }
+
+
+  /* ---------- 4. SHOW / HIDE PASSWORD (eye button) ---------- */
+  document.querySelectorAll(".pw-toggle").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const input = button.parentElement.querySelector("input");
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      button.querySelector("i").className = show ? "bi bi-eye" : "bi bi-eye-slash";
+    });
+  });
+
+
+  /* ---------- 5. BOOKING CHOICE BUTTON TEXT ---------- */
+  const choiceButton = document.getElementById("choiceSubmit");
+  document.querySelectorAll("input[name='type'][data-button-label]").forEach(function (radio) {
+    radio.addEventListener("change", function () {
+      if (choiceButton) choiceButton.textContent = radio.dataset.buttonLabel;
+    });
+  });
 });
