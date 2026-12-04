@@ -5,14 +5,14 @@ require_once 'header.php';
 
 $animals = [
   ['red-panda.jpg',    'Red panda',         'Forests of the Himalayas',         'A treetop explorer with a wonderfully bushy tail.'],
-  ['lion.jpg',         'African lion',      'African grasslands',               'Meet the big cat that lives in a family pride.'],
+  ['african-lion.jpg',         'African lion',      'African grasslands',               'Meet the big cat that lives in a family pride.'],
   ['giraffe.jpg',      'Giraffe',           'African savannas',                 'Long legs, a long neck and a love of leafy snacks.'],
-  ['lemur.jpg',        'Ring-tailed lemur', 'Woodlands of Madagascar',          'Look out for that unmistakable striped tail.'],
-  ['penguin.jpg',      'Humboldt penguin',  'Coasts of South America',          'An expert swimmer with flippers made for diving.'],
-  ['elephant.jpg',     'Asian elephant',    'Forests and grasslands of Asia',   'A clever giant with an extraordinary trunk.'],
+  ['ring-tailed-lemur.jpg',        'Ring-tailed lemur', 'Woodlands of Madagascar',          'Look out for that unmistakable striped tail.'],
+  ['humboltd-penguin.jpg',      'Humboldt penguin',  'Coasts of South America',          'An expert swimmer with flippers made for diving.'],
+  ['asian-elephants.jpg',     'Asian elephant',    'Forests and grasslands of Asia',   'A clever giant with an extraordinary trunk.'],
   ['meerkat.jpg',      'Meerkat',           'Southern African deserts',         'Small but watchful: the lookout of the group.'],
   ['snow-leopard.jpg', 'Snow leopard',      'Mountains of Central Asia',        'A rocky-habitat climber with a thick, spotted coat.'],
-  ['flamingo.jpg',     'Greater flamingo',  'Wetlands and shallow lakes',       'Pink feathers and long legs made for wading.'],
+  ['greater-flamingo.jpg',     'Greater flamingo',  'Wetlands and shallow lakes',       'Pink feathers and long legs made for wading.'],
 ];
 ?>
 

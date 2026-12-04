@@ -4,14 +4,14 @@ $currentPage   = 'index.php';
 $overlayHeader = true;   
 require_once 'header.php';
 
-$heroStyle = is_file(__DIR__ . '/images/hero.jpg') ? ' style="background-image: url(\'images/hero.jpg\')"' : '';
+$heroStyle = is_file(__DIR__ . '/images/hero.png') ? ' style="background-image: url(\'images/hero.png\')"' : '';
 
 $explore = [
   ['Meet our Animals', 'red-panda.jpg', 'Red panda walking on grass',
    'Discover over 250 species and explore naturalistic habitats', 'animals.php', 'Explore Animals'],
-  ['Accommodation', 'room-double.jpg', 'Hotel bedroom with a large window',
-   'Relax at our recommended partner hotels located nearby', 'hotel.php', 'Explore Options'],
-  ['Education', 'education-1.jpg', 'Children writing about a seedling',
+  ['Accommodation', 'hotel-room.jpg', 'Hotel bedroom with a large window',
+   'Relax at our recommended partner hotels located nearby', 'hotel-room.php', 'Explore Options'],
+  ['Education', 'education.jpg', 'Children writing about a seedling',
    'Curriculum-aligned workshops and interactive learning', 'education.php', 'Get Resources'],
 ];
 ?>

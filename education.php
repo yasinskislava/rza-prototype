@@ -2,6 +2,11 @@
 $pageTitle   = 'Education';
 $currentPage = 'education.php';
 require_once 'header.php';
+
+$test = <<<EOD
+  multi
+  line
+EOD;
 ?>
 
   <main id="main-content" class="container py-5 mt-lg-4">
@@ -13,7 +18,7 @@ require_once 'header.php';
 
     <section class="panel-navy p-4 p-lg-5" aria-label="Education services">
       <div class="row g-4 g-lg-5 align-items-center mb-5">
-        <div class="col-md-6"><div class="ratio ratio-1x1 img-round"><img src="images/education-1.jpg" alt="Children writing about a seedling" class="img-cover"></div></div>
+        <div class="col-md-6"><div class="ratio ratio-1x1 img-round"><img src="images/education.jpg" alt="Children writing about a seedling" class="img-cover"></div></div>
         <div class="col-md-6">
           <span class="eyebrow">For schools &amp; groups</span>
           <h2 class="display-6 mb-4">Big discoveries for little explorers</h2>
@@ -87,7 +92,7 @@ require_once 'header.php';
         </div>
         <div class="mb-5">
           <label for="visitDateEdu" class="form-label">Preferred date</label>
-          <input type="date" class="form-control" id="visitDateEdu" required>
+          <input type="date" class="form-control" id="visitDateEdu" placeholder="dd/mm/yyyy" required>
           <div class="invalid-feedback">Choose a date.</div>
         </div>
         <div class="text-center">

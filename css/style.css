@@ -331,6 +331,14 @@ textarea:focus-visible,
 .field-icon > i { pointer-events: none; }
 .pw-toggle { background: none; border: 0; padding: 0; }
 
+i::before {
+  margin-bottom: 3px;
+}
+
+#visitDateEdu.form-control {
+  padding-right: 32px !important;
+}
+
 .info-box {
   background: var(--rza-mint-soft);
   border-radius: 1.5rem;
